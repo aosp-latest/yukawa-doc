@@ -1,20 +1,24 @@
-.. khadas-android-14 documentation master file, created by
-   sphinx-quickstart on Mon Dec 18 06:14:41 2023.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
-
+#############################################
 Welcome to khadas-android-14's documentation!
-=============================================
+#############################################
 
 .. toctree::
    :maxdepth: 2
-   :caption: Contents:
+   :caption: Getting started
 
+   android
+   kernel
+   bootloader
 
+.. toctree::
+   :maxdepth: 2
+   :caption: Boards
 
-Indices and tables
-==================
+   VIM3_3L
 
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`
+.. toctree::
+   :maxdepth: 2
+   :caption: Topics
+
+   development
+   faq
