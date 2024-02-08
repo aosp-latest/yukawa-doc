@@ -93,10 +93,10 @@ To reflash on a device which already has Android installed, run:
 .. prompt:: bash $ auto
 
    # for VIM3
-   $ fastboot flash bootloader u-boot-kvim3_ab.bin
+   $ fastboot flash bootloader u-boot_kvim3_ab.bin
 
    # for VIM3L
-   $ fastboot flash bootloader u-boot-kvim3l_ab.bin
+   $ fastboot flash bootloader u-boot_kvim3l_ab.bin
 
    # For both 
    $ fastboot erase bootenv && fastboot oem format && fastboot reboot bootloader
