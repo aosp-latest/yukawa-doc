@@ -86,8 +86,8 @@ Press the R (reset) button. After this, the board should boot into the just-flas
 .. prompt:: bash $
 
     cd ~/src/khadas-aosp-14/out/target/product/yukawa
-    fastboot flash boot_a boot.img && fastboot flash boot_b boot.img 
-    fastboot flash super super.img && fastboot flash userdata userdata.img
-    fastboot flash dtbo_a dtbo-unsigned.img && fastboot flash dtbo_b dtbo-unsigned.img
-    fastboot erase misc
+    fastboot flash boot_a boot.img && fastboot flash boot_b boot.img && 
+    fastboot flash super super.img && fastboot flash userdata userdata.img && 
+    fastboot flash dtbo_a dtbo-unsigned.img && fastboot flash dtbo_b dtbo-unsigned.img && 
+    fastboot erase misc && fastboot erase frp && fastboot format metadata
 
