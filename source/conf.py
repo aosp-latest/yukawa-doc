@@ -38,6 +38,7 @@ html_theme_options = {
     'collapse_navigation': False,
 }
 
+templates_path = ['_templates']
 
 # -- Multiversion configuration ----------------------------------------------
 smv_tag_whitelist = r''
