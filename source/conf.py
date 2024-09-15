@@ -6,8 +6,8 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'khadas-android-14'
-copyright = '2023, Baylibre'
+project = 'yukawa-android'
+copyright = '2023, 2024 Baylibre'
 author = 'Baylibre'
 
 # -- General configuration ---------------------------------------------------
@@ -17,6 +17,7 @@ author = 'Baylibre'
 # ones.
 extensions = [
     'sphinx-prompt',
+    'sphinx_multiversion',
 ]
 
 templates_path = ['_templates']
@@ -36,3 +37,9 @@ html_theme_options = {
     # Toc options
     'collapse_navigation': False,
 }
+
+
+# -- Multiversion configuration ----------------------------------------------
+smv_tag_whitelist = r''
+smv_branch_whitelist = f'^yukawa-android-\w+$'
+smv_remote_whitelist = r'origin'

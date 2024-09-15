@@ -12,6 +12,11 @@ BUILDDIR      = build
 help:
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
+multiversion:
+	@sphinx-multiversion $(SOURCEDIR) "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+	@echo -e "\nCreate redirect to latest version"
+	@echo "<meta http-equiv=\"refresh\" content=\"0; URL=$$(cd "$(BUILDDIR)" && ls -dr yukawa-android-* | head -n 1)/index.html\" />" > "$(BUILDDIR)"/index.html
+
 .PHONY: help Makefile
 
 # Catch-all target: route all unknown targets to Sphinx using the new
