@@ -12,9 +12,7 @@ build_pages:
     paths:
     - build
   only:
-  - branches
-  except:
-  - main
+  - merge_requests
 
 pages:
   stage: deploy
