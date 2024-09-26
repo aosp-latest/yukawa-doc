@@ -7,10 +7,10 @@ build_pages:
   image: python:latest
   script:
   - pip install -U sphinx sphinx-rtd-theme sphinx-prompt
-  - sphinx-build -W -n -b html source public
+  - make html
   artifacts:
     paths:
-    - public
+    - build
   only:
   - branches
   except:
@@ -21,9 +21,9 @@ pages:
   image: python:latest
   script:
   - pip install -U sphinx sphinx-rtd-theme sphinx-prompt
-  - sphinx-build -b html source public
+  - make html
   artifacts:
     paths:
-    - public
+    - build
   only:
   - main
