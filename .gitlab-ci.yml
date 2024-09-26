@@ -23,5 +23,6 @@ pages:
   artifacts:
     paths:
     - build
+  publish: build
   only:
   - yukawa-android-14
