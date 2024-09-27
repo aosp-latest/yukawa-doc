@@ -18,7 +18,7 @@ Fetch the code using ``repo``:
 .. prompt:: bash $
 
    mkdir ~/src/khadas-kernel/ && cd $_
-   repo init -u https://gitlab.baylibre.com/baylibre/amlogic/atv/aosp/kernel/manifest.git -b yukawa-android-14-6.1
+   repo init -u https://gitlab.baylibre.com/baylibre/amlogic/atv/aosp/kernel/manifest.git -b yukawa-android14-6.1
    repo sync
 
 .. note::
@@ -26,7 +26,7 @@ Fetch the code using ``repo``:
 
    .. prompt:: bash $
 
-      repo init -u https://gitlab.baylibre.com/baylibre/amlogic/atv/aosp/kernel/manifest.git -b yukawa-android-14-6.1 --clone-depth=1
+      repo init -u https://gitlab.baylibre.com/baylibre/amlogic/atv/aosp/kernel/manifest.git -b yukawa-android14-6.1 --clone-depth=1
 
 .. _Building current kernel:
 
