@@ -42,5 +42,5 @@ templates_path = ['_templates']
 
 # -- Multiversion configuration ----------------------------------------------
 smv_tag_whitelist = r''
-smv_branch_whitelist = f'^yukawa-android-\w+$'
+smv_branch_whitelist = r'^yukawa-android-\w+|main$'
 smv_remote_whitelist = r'origin'
