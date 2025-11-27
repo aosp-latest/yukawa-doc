@@ -6,12 +6,12 @@ Fetching the code
 
 Fetch the code using ``repo``:
 
-**For Android 14 :**
+**For Android 16 :**
 
 .. prompt:: bash $
 
-   mkdir ~/src/khadas-aosp-14 && cd $_
-   repo init -u https://gitlab.baylibre.com/baylibre/amlogic/atv/aosp/manifest.git -b yukawa-android-14
+   mkdir ~/src/khadas-aosp-16 && cd $_
+   repo init -u https://gitlab.baylibre.com/baylibre/amlogic/atv/aosp/manifest.git -b yukawa-android-16
    repo sync
 
 For more information about ``repo``, visit `Android's official
@@ -23,7 +23,7 @@ documentation <https://source.android.com/setup/build/downloading>`__
 
 .. prompt:: bash $
 
-   repo init -u https://gitlab.baylibre.com/baylibre/amlogic/atv/aosp/manifest.git -b yukawa-android-14 --depth=1
+   repo init -u https://gitlab.baylibre.com/baylibre/amlogic/atv/aosp/manifest.git -b yukawa-android-16 --depth=1
 
 Setup
 ^^^^^
@@ -39,11 +39,11 @@ Refer to:
 Build
 ^^^^^
 
-**For Android 14 :**
+**For Android 16 :**
 
 .. prompt:: bash $
 
-   cd ~/src/khadas-aosp-14
+   cd ~/src/khadas-aosp-16
    source build/envsetup.sh
    lunch LUNCH-TARGET
    m
@@ -54,20 +54,20 @@ Supported Lunch target:
 ===================================  =========================
   Android lunch target                  Android Variant
 ===================================  =========================
- ``yukawa-userdebug``                   TV Debug   (VIM3)
- ``yukawa-user``                        TV Release (VIM3)
+ ``yukawa-bp2a-userdebug``              TV Debug (VIM3/VIM3L)
 ===================================  =========================
 
 
 We also support the following build flags to enable optional features:
 
--  ``TARGET_AVB_ENABLE=true`` : Enable
-   `AVB <https://source.android.com/security/verifiedboot/avb>`__
--  ``TARGET_KERNEL_USE=6.1|mainline`` : Select Kernel version (default is 6.1)
+-  ``TARGET_KERNEL_USE=6.12|mainline`` : Select Kernel version (default is 6.12)
 -  ``TARGET_VIM3=true`` : Build for VIM3 Board
 -  ``TARGET_VIM3L=true`` : Build for VIM3L Board (Default target)
 -  ``TARGET_BUILTIN_EDID=true`` : This option allows to preload 1920x1080 EDID structure
 -  ``TARGET_USE_TABLET_LAUNCHER=true`` : Use tablet launcher instead of Android TV launcher
+
+.. note::
+   AVB (Android Verified Boot) is now enabled by default and cannot be disabled.
 
 Initial Flashing instructions
 -----------------------------
@@ -93,22 +93,24 @@ To reflash on a device which already has Android installed, run:
 .. prompt:: bash $ auto
 
    # for VIM3
-   $ fastboot flash bootloader u-boot_kvim3_ab.bin&& fastboot erase bootenv && fastboot reboot bootloader
-   $ fastboot oem format && fastboot reboot bootloader
+   $ fastboot flash bootloader u-boot_kvim3_ab.bin && fastboot erase bootenv && fastboot reboot bootloader
 
    # for VIM3L
    $ fastboot flash bootloader u-boot_kvim3l_ab.bin && fastboot erase bootenv && fastboot reboot bootloader
-   $ fastboot oem format && fastboot reboot bootloader
 
-   # For both 
-   $ fastboot erase bootenv && fastboot oem format && fastboot reboot bootloader
-   $ fastboot flash boot_a boot.img && fastboot flash boot_b boot.img && 
-     fastboot flash super super.img && fastboot flash userdata userdata.img && 
-     fastboot flash dtbo_a dtbo-unsigned.img && fastboot flash dtbo_b dtbo-unsigned.img && 
-     fastboot erase misc && fastboot erase frp && fastboot format metadata
-
-3. Reboot the board
+3. Flash all partitions using the automated script:
 
 .. prompt:: bash $
 
-   fastboot reboot
+   ./flash.sh
+
+.. note::
+   The ``flash.sh`` script automatically handles:
+
+   - Formatting the device with ``fastboot oem format``
+   - Flashing all required partitions (boot, super, dtbo, vbmeta, vendor_boot, init_boot, etc.)
+   - Erasing misc and frp partitions
+   - Formatting metadata partition
+   - Rebooting the device
+
+   The script will reboot the device automatically when complete.

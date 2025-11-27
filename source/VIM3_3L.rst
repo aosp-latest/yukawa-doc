@@ -61,7 +61,7 @@ You will see the Power-LED (Blue) blink for about 3 seconds. After the Power-LED
     # For VIM3L
     export BOOTLOADER_NAME=u-boot_kvim3l_ab.bin
 
-    cd ~/src/khadas-aosp-14/device/amlogic/yukawa/bootloader/
+    cd ~/src/khadas-aosp-16/device/amlogic/yukawa/bootloader/
     boot-g12.py ${BOOTLOADER_NAME}
 
 .. note::
@@ -81,13 +81,21 @@ U-Boot should boot and run fastboot, then
 
 Press the R (reset) button. After this, the board should boot into the just-flashed u-boot and enter fastboot mode.
 
-- Flash Android Images
+- Flash Android Images using the automated script:
 
 .. prompt:: bash $
 
-    cd ~/src/khadas-aosp-14/out/target/product/yukawa
-    fastboot flash boot_a boot.img && fastboot flash boot_b boot.img && 
-    fastboot flash super super.img && fastboot flash userdata userdata.img && 
-    fastboot flash dtbo_a dtbo-unsigned.img && fastboot flash dtbo_b dtbo-unsigned.img && 
-    fastboot erase misc && fastboot erase frp && fastboot format metadata
+    cd ~/src/khadas-aosp-16/out/target/product/yukawa
+    ./flash.sh
+
+.. note::
+    The ``flash.sh`` script automatically handles:
+
+    - Formatting the device with ``fastboot oem format``
+    - Flashing all required partitions (boot, super, dtbo, vbmeta, vendor_boot, init_boot, etc.)
+    - Erasing misc and frp partitions
+    - Formatting metadata partition
+    - Rebooting the device
+
+    The script will reboot the device automatically when complete.
 

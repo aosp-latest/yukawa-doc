@@ -5,7 +5,7 @@ Fetch the code :
 
 .. prompt:: bash $
 
-   git clone https://gitlab.baylibre.com/baylibre/amlogic/atv/u-boot.git -b u-boot/v2024.01-rc1/integ bootloaders
+   git clone https://gitlab.baylibre.com/baylibre/amlogic/atv/u-boot.git -b u-boot/v2026.01-rc1/integ bootloaders
 
 
 Build

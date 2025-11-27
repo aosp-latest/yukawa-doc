@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'yukawa-android'
-copyright = '2023, 2024 Baylibre'
+copyright = '2023, 2024, 2025 Baylibre'
 author = 'Baylibre'
 
 # -- General configuration ---------------------------------------------------
