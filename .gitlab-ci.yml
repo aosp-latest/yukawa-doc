@@ -25,4 +25,4 @@ pages:
     - build
   publish: build
   only:
-  - yukawa-android-14
+  - yukawa-android-16
