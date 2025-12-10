@@ -122,4 +122,4 @@ With GKI and Android 16, flashing only the kernel is not sufficient. You need to
 
    cd $ANDROID_PRODUCT_OUT
    adb reboot fastboot
-   ../../../device/amlogic/yukawa/flash.sh
+   ./flash.sh
