@@ -1,6 +1,19 @@
 Building Android
 ----------------
 
+Prebuilt Images
+^^^^^^^^^^^^^^^
+
+If you don't want to build Android from source, you can download prebuilt images:
+
+- `Android 16 for VIM3 <https://public.amlogic.binaries.baylibre.com/releases/2025/20251218-android-16-vim3.tar.gz>`_
+- `Android 16 for VIM3L <https://public.amlogic.binaries.baylibre.com/releases/2025/20251218-android-16-vim3l.tar.gz>`_
+
+Extract the archive and follow the :ref:`flashing instructions <VIM3_3L>`.
+
+Building from source
+^^^^^^^^^^^^^^^^^^^^
+
 Fetching the code
 ^^^^^^^^^^^^^^^^^
 
