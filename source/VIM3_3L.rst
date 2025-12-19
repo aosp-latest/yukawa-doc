@@ -61,7 +61,7 @@ You will see the Power-LED (Blue) blink for about 3 seconds. After the Power-LED
     # For VIM3L
     export BOOTLOADER_NAME=u-boot_kvim3l_ab.bin
 
-    cd ~/src/khadas-aosp-16/device/amlogic/yukawa/bootloader/
+    cd ~/src/khadas-aosp-16/out/target/product/yukawa/
     boot-g12.py ${BOOTLOADER_NAME}
 
 .. note::
@@ -80,6 +80,22 @@ U-Boot should boot and run fastboot, then
 
 
 Press the R (reset) button. After this, the board should boot into the just-flashed u-boot and enter fastboot mode.
+
+- Reset U-Boot environment to default values:
+
+Interrupt the U-Boot autoboot by pressing any key, then run the following commands to reset the environment:
+
+.. prompt:: bash =>
+
+    env default -a
+    saveenv
+    reset
+
+After the board resets, interrupt U-Boot again and enter fastboot mode:
+
+.. prompt:: bash =>
+
+    fastboot 0
 
 - Flash Android Images using the automated script:
 
