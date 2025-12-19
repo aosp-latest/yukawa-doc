@@ -111,7 +111,23 @@ To reflash on a device which already has Android installed, run:
    # for VIM3L
    $ fastboot flash bootloader u-boot_kvim3l_ab.bin && fastboot erase bootenv && fastboot reboot bootloader
 
-3. Flash all partitions using the automated script:
+3. Reset U-Boot environment to default values:
+
+Interrupt the U-Boot autoboot by pressing any key, then run the following commands:
+
+.. prompt:: bash =>
+
+   env default -a
+   saveenv
+   reset
+
+After the board resets, interrupt U-Boot again and enter fastboot mode:
+
+.. prompt:: bash =>
+
+   fastboot 0
+
+4. Flash all partitions using the automated script:
 
 .. prompt:: bash $
 
