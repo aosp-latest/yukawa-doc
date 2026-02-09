@@ -4,7 +4,7 @@ stages:
 
 build_pages:
   stage: build
-  image: python:latest
+  image: python:3.9.23-bullseye
   script:
   - pip install -U sphinx sphinx-rtd-theme sphinx-prompt sphinx-multiversion
   - make multiversion
@@ -16,7 +16,7 @@ build_pages:
 
 pages:
   stage: deploy
-  image: python:latest
+  image: python:3.9.23-bullseye
   script:
   - pip install -U sphinx sphinx-rtd-theme sphinx-prompt sphinx-multiversion
   - make multiversion
