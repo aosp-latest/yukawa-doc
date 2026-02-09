@@ -54,9 +54,18 @@ Build
 
 **For Android 16 :**
 
+.. warning::
+
+   The AOSP for yukawa requires a vendor package to be extracted prior to
+   building the image. The vendor package contains all the binaries which
+   have been removed removed from the AOSP device tree.
+   Use the :file:`fetch-vendor-package.sh` script to download the latest
+   compatible version.
+
 .. prompt:: bash $
 
    cd ~/src/khadas-aosp-16
+   ./device/amlogic/yukawa/fetch-vendor-package.sh
    source build/envsetup.sh
    lunch LUNCH-TARGET
    m
@@ -75,7 +84,7 @@ We also support the following build flags to enable optional features:
 
 -  ``TARGET_KERNEL_USE=6.12|mainline`` : Select Kernel version (default is 6.12)
 -  ``TARGET_VIM3=true`` : Build for VIM3 Board
--  ``TARGET_VIM3L=true`` : Build for VIM3L Board (Default target)
+-  ``TARGET_VIM3L=true`` : Build for VIM3L Board (**Default target**)
 -  ``TARGET_BUILTIN_EDID=true`` : This option allows to preload 1920x1080 EDID structure
 -  ``TARGET_USE_TABLET_LAUNCHER=true`` : Use tablet launcher instead of Android TV launcher
 

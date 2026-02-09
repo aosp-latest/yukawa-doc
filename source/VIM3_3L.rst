@@ -37,6 +37,12 @@ Flashing is done using the prebuild pyamlboot tool.
 
         pip3 install pyamlboot
 
+    On Ubuntu 24.04 or later:
+
+    .. prompt:: bash $
+
+        pip3 install --break-system-packages 
+
 Or look at the `github page <https://github.com/superna9999/pyamlboot#installation>`_ for other methods.
 
 - Put Board in USB Upgrade MODE:
